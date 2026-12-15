@@ -32,3 +32,15 @@ class TestChecklist(unittest.TestCase):
             finally:
                 server.shutdown()
                 thread.join()
+
+    def test_historico_persiste_apos_reabrir(self):
+        from pathlib import Path
+        import tempfile
+
+        from checklist import Historico
+
+        with tempfile.TemporaryDirectory() as temp:
+            caminho = Path(temp) / "historico.sqlite3"
+            ficha = {"inventory": "ok", "evidence": "pendente", "review": "ok"}
+            Historico(caminho).gravar(ficha, assess(ficha))
+            self.assertEqual(Historico(caminho).listar()[0]["estado"], "revisar")
