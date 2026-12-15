@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Checklist operacional</title>
+<main>
+  <h1>Checklist operacional</h1>
+  <p>Inspeção fictícia para prática de validação.</p>
+  <form id="inspection">
+    <p><label>Inventário
+      <select name="inventory"><option>pendente</option><option>ok</option><option>não se aplica</option></select>
+    </label></p>
+    <p><label>Evidência
+      <select name="evidence"><option>pendente</option><option>ok</option><option>não se aplica</option></select>
+    </label></p>
+    <p><label>Revisão
+      <select name="review"><option>pendente</option><option>ok</option><option>não se aplica</option></select>
+    </label></p>
+    <button>Avaliar</button>
+  </form>
+  <p id="result" role="status"></p>
+</main>
+<script src="/app.js" defer></script>
+</html>
